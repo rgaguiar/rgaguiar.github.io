@@ -103,3 +103,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .gov b { color: var(--text); font-weight: 600; }
 .role-line { color: #b4bfce; }
 @media (max-width: 600px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+
+/* foto */
+.hero-head { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 1.2rem; }
+.hero-head h1 { margin-bottom: .4rem; }
+.hero-head .role { margin-bottom: .3rem; }
+.hero-head .avail { margin: 0; }
+.avatar { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line); flex: none; }
+@media (max-width: 520px) {
+  .hero-head { gap: 1rem; align-items: flex-start; }
+  .avatar { width: 5rem; height: 5rem; }
+  .hero-head h1 { font-size: 1.7rem; }
+}
