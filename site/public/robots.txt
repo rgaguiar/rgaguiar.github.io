@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rgaguiar.github.io/sitemap.xml

@@ -1,26 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
 
-const sections = [
-  ['/projetos', 'Projetos', 'Aplicações de ponta a ponta em IA, estatística e ciência de dados. Cada uma traz código, avaliação, publicação e análise de custo.'],
-  ['/materiais', 'Materiais de estudo', 'Notas, guias e exemplos práticos sobre LLMs, RAG, agentes, modelagem estatística e MLOps.'],
-  ['/contato', 'Contato', 'Canal para entrevistas, mentoria, consultoria e parcerias.'],
-  ['/cv-rafael-aguiar.pdf', 'Currículo', 'Versão completa da trajetória profissional e acadêmica, em PDF.'],
-];
+const featured = projects.filter((p) => p.status === 'publicado').slice(0, 2);
 
-const areas = [
-  ['IA generativa e agentes', 'Aplicações com LLMs, RAG, agentes e Text-to-SQL, da concepção à avaliação sistemática.'],
-  ['MLOps e LLMOps', 'Entrega com testes, CI/CD, contêineres, monitoramento e gestão de custo.'],
-  ['Modelagem estatística e ML', 'Precificação e risco com GLM e gradient boosting, com explicabilidade e validação.'],
-  ['Dados e análise', 'Engenharia de atributos, análise exploratória e visualização para apoio à decisão.'],
-];
+const areas = ['IA generativa e agentes', 'MLOps e LLMOps', 'Modelagem estatística e ML', 'Dados e análise'];
 
 const experience = [
   ['Akad Seguros', 'AI Engineer · Cientista de Dados', '2025–2026'],
   ['Techne', 'AI Engineer · Cientista de Dados', '2025'],
   ['Engesoftware', 'AI Engineer · Cientista de Dados', '2024–2025'],
-  ['C&A Brasil', 'Cientista de Dados · Varejo', '2024'],
-  ['Tribanco', 'Cientista de Dados · Customer Intelligence', '2021–2024'],
   ['Digital College Brasil', 'Professor de pós-graduação em IA e Dados', '2024–atual'],
 ];
 ---
@@ -28,6 +17,7 @@ const experience = [
   <section class="hero">
     <p class="role">Engenheiro de IA · Cientista de Dados · Estatístico</p>
     <h1>Rafael Aguiar</h1>
+    <p class="avail"><span class="dot"></span>Aberto a oportunidades · Remoto ou híbrido em Fortaleza, CE</p>
     <p class="lead">
       Engenheiro de IA e cientista de dados, com mais de dez anos de atuação em estatística,
       dados e inteligência artificial nos setores de seguros, varejo, finanças e setor público.
@@ -37,25 +27,26 @@ const experience = [
       com atenção a qualidade, custo e melhoria contínua. Sou estatístico pela UFC, mestre em
       Ciência da Computação pela UFU e professor de pós-graduação em IA e Dados.
     </p>
+    <div class="chips" style="margin-top:1rem">{areas.map((a) => <span class="chip">{a}</span>)}</div>
+    <div class="actions">
+      <a class="btn primary" href="/cv-rafael-aguiar.pdf">Baixar currículo</a>
+      <a class="btn" href="https://linkedin.com/in/rafael-g-aguiar-1b513ab6">LinkedIn</a>
+      <a class="btn" href="/contato">Entrar em contato</a>
+    </div>
   </section>
 
-  <h2>O que você encontra neste site</h2>
+  <h2>Projetos em destaque</h2>
   <ul class="list">
-    {sections.map(([href, title, desc]) => (
+    {featured.map((p) => (
       <li class="item">
-        <h3><a href={href}>{title}</a></h3>
-        <span class="meta"><a href={href}>abrir →</a></span>
-        <p>{desc}</p>
+        <h3><a href={p.href}>{p.name}</a></h3>
+        <span class="meta"><a href={p.href}>código →</a></span>
+        <p>{p.desc}</p>
+        <span class="tags">{p.tags}</span>
       </li>
     ))}
   </ul>
-
-  <h2>Áreas de atuação</h2>
-  <ul class="list">
-    {areas.map(([title, desc]) => (
-      <li class="item"><h3>{title}</h3><span class="meta"></span><p>{desc}</p></li>
-    ))}
-  </ul>
+  <p class="more"><a href="/projetos">Ver todos os projetos →</a></p>
 
   <h2>Trajetória</h2>
   <ul class="list">
@@ -66,6 +57,7 @@ const experience = [
       </li>
     ))}
   </ul>
+  <p class="more"><a href="/cv-rafael-aguiar.pdf">Ver trajetória completa no currículo →</a></p>
 
   <h2>Formação</h2>
   <ul class="list">

@@ -78,3 +78,17 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .item .meta { grid-column: 1; grid-row: auto; }
   .top nav { gap: 1rem; }
 }
+
+/* home */
+.brand .short { display: none; }
+.avail { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); margin: 0 0 1.1rem; }
+.dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(95,185,154,.18); }
+.more { margin-top: .9rem; font-size: .9rem; }
+@media (max-width: 520px) {
+  .brand .full { display: none; }
+  .brand .short { display: inline; }
+  .top .wrap { gap: .75rem; }
+  .brand { white-space: nowrap; font-size: .95rem; }
+  .top nav { gap: .8rem; } .top nav a { font-size: .85rem; }
+}
+
