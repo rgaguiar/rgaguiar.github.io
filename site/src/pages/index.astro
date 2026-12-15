@@ -1,11 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const stack = [
-  ['IA generativa', ['LLMs', 'RAG', 'Agentes', 'Text-to-SQL', 'LangChain', 'LangGraph', 'Embeddings']],
-  ['MLOps', ['FastAPI', 'Docker', 'Kubernetes', 'CI/CD', 'AWS SageMaker', 'MLflow', 'Terraform']],
-  ['ML e estatística', ['XGBoost', 'Tweedie GLM', 'scikit-learn', 'Statsmodels', 'SHAP', 'PyTorch', 'Séries temporais']],
-  ['Dados', ['Python', 'SQL', 'R', 'Spark', 'DuckDB', 'Power BI']],
+const sections = [
+  ['/projetos', 'Projetos', 'Aplicações de ponta a ponta em IA, estatística e ciência de dados. Cada uma traz código, avaliação, publicação e análise de custo.'],
+  ['/materiais', 'Materiais de estudo', 'Notas, guias e exemplos práticos sobre LLMs, RAG, agentes, modelagem estatística e MLOps.'],
+  ['/contato', 'Contato', 'Canal para entrevistas, mentoria, consultoria e parcerias.'],
+  ['/cv-rafael-aguiar.pdf', 'Currículo', 'Versão completa da trajetória profissional e acadêmica, em PDF.'],
+];
+
+const areas = [
+  ['IA generativa e agentes', 'Aplicações com LLMs, RAG, agentes e Text-to-SQL, da concepção à avaliação sistemática.'],
+  ['MLOps e LLMOps', 'Entrega com testes, CI/CD, contêineres, monitoramento e gestão de custo.'],
+  ['Modelagem estatística e ML', 'Precificação e risco com GLM e gradient boosting, com explicabilidade e validação.'],
+  ['Dados e análise', 'Engenharia de atributos, análise exploratória e visualização para apoio à decisão.'],
 ];
 
 const experience = [
@@ -19,29 +26,38 @@ const experience = [
 ---
 <Base>
   <section class="hero">
-    <p class="role">Engenharia de IA · Ciência de Dados · Estatística</p>
-    <h1>Do protótipo à produção, com avaliação e custo sob controle.</h1>
+    <p class="role">Engenheiro de IA · Cientista de Dados · Estatístico</p>
+    <h1>Rafael Aguiar</h1>
     <p class="lead">
-      Sou Rafael, engenheiro de IA e estatístico, com mais de dez anos em dados. Trabalho com
-      LLMs, RAG e agentes, e com o ciclo completo de MLOps: testes, avals, deploy, monitoramento e melhoria contínua.
+      Engenheiro de IA e cientista de dados, com mais de dez anos de atuação em estatística,
+      dados e inteligência artificial nos setores de seguros, varejo, finanças e setor público.
     </p>
-    <div class="actions">
-      <a class="btn primary" href="/projetos">Ver projetos</a>
-      <a class="btn" href="/materiais">Materiais de estudo</a>
-      <a class="btn" href="/cv-rafael-aguiar.pdf">Currículo (PDF)</a>
-      <a class="btn" href="/contato">Entrar em contato</a>
-    </div>
+    <p class="lead">
+      Concebo, avalio e coloco em produção soluções de IA generativa e de aprendizado de máquina,
+      com atenção a qualidade, custo e melhoria contínua. Sou estatístico pela UFC, mestre em
+      Ciência da Computação pela UFU e professor de pós-graduação em IA e Dados.
+    </p>
   </section>
 
-  <h2>Atuação</h2>
-  {stack.map(([label, items]) => (
-    <div class="group">
-      <div class="muted">{label}</div>
-      <div class="chips">{items.map((i) => <span class="chip">{i}</span>)}</div>
-    </div>
-  ))}
+  <h2>O que você encontra neste site</h2>
+  <ul class="list">
+    {sections.map(([href, title, desc]) => (
+      <li class="item">
+        <h3><a href={href}>{title}</a></h3>
+        <span class="meta"><a href={href}>abrir →</a></span>
+        <p>{desc}</p>
+      </li>
+    ))}
+  </ul>
 
-  <h2>Experiência</h2>
+  <h2>Áreas de atuação</h2>
+  <ul class="list">
+    {areas.map(([title, desc]) => (
+      <li class="item"><h3>{title}</h3><span class="meta"></span><p>{desc}</p></li>
+    ))}
+  </ul>
+
+  <h2>Trajetória</h2>
   <ul class="list">
     {experience.map(([org, role, when]) => (
       <li class="item">
@@ -54,10 +70,7 @@ const experience = [
   <h2>Formação</h2>
   <ul class="list">
     <li class="item"><h3>Mestrado em Ciência da Computação</h3><span class="meta">UFU</span><p>Deep learning e visão computacional.</p></li>
-    <li class="item"><h3>Especialização em Ciência de Dados</h3><span class="meta">Farias Brito</span></li>
+    <li class="item"><h3>Especialização em Ciência de Dados</h3><span class="meta">Centro Universitário Farias Brito</span></li>
     <li class="item"><h3>Bacharelado em Estatística</h3><span class="meta">UFC</span></li>
   </ul>
-
-  <h2>Contato</h2>
-  <p>Entrevista, mentoria, consultoria ou parceria: <a href="/contato">use o formulário</a> ou escreva para <a href="mailto:rafaelgomesaguiar@gmail.com">rafaelgomesaguiar@gmail.com</a>.</p>
 </Base>
