@@ -92,3 +92,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .top nav { gap: .8rem; } .top nav a { font-size: .85rem; }
 }
 
+
+/* metodologia */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(4, 1fr); counter-reset: step; }
+.flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .8rem .9rem; }
+.flow .n { font-family: var(--mono); font-size: .7rem; color: var(--ok); }
+.flow h3 { font-size: .92rem; margin: .15rem 0 .1rem; }
+.flow p { margin: 0; font-size: .8rem; color: var(--muted); line-height: 1.4; }
+.gov { margin-top: .6rem; padding: .6rem .9rem; border: 1px dashed var(--line); border-radius: 8px; font-size: .85rem; color: var(--muted); text-align: center; }
+.gov b { color: var(--text); font-weight: 600; }
+.role-line { color: #b4bfce; }
+@media (max-width: 600px) { .flow { grid-template-columns: repeat(2, 1fr); } }

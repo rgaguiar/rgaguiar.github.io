@@ -4,29 +4,42 @@ import { projects } from '../data/projects';
 
 const featured = projects.filter((p) => p.status === 'publicado').slice(0, 2);
 
-const areas = ['IA generativa e agentes', 'MLOps e LLMOps', 'Modelagem estatística e ML', 'Dados e análise'];
+const areas = ['AI Engineering', 'Machine Learning', 'IA generativa', 'MLOps / LLMOps', 'Estatística'];
+
+const lifecycle = [
+  ['Descoberta', 'Problema e requisitos'],
+  ['Dados', 'Preparação e qualidade'],
+  ['Experimentação', 'Modelos e hipóteses'],
+  ['Desenvolvimento', 'Código, APIs e agentes'],
+  ['Avaliação', 'Testes e métricas'],
+  ['Implantação', 'Integração e produção'],
+  ['Monitoramento', 'Observabilidade'],
+  ['Melhoria contínua', 'Evolução da solução'],
+];
 
 const experience = [
-  ['Akad Seguros', 'AI Engineer · Cientista de Dados', '2025–2026'],
-  ['Techne', 'AI Engineer · Cientista de Dados', '2025'],
-  ['Engesoftware', 'AI Engineer · Cientista de Dados', '2024–2025'],
-  ['Digital College Brasil', 'Professor de pós-graduação em IA e Dados', '2024–atual'],
+  ['Akad Seguros', 'AI Engineer · Cientista de Dados', '2025–2026',
+    'Aplicações de IA generativa e agentes para Pricing; esteira de MLOps/LLMOps (APIs, monitoramento, CI/CD e deploy); modelos de frequência e severidade com GLM Tweedie e XGBoost.'],
+  ['Techne', 'AI Engineer · Cientista de Dados', '2025',
+    'BI conversacional com Text-to-SQL e arquitetura de RAG em duas camadas, permitindo consultas analíticas em linguagem natural.'],
+  ['Engesoftware', 'AI Engineer · Cientista de Dados', '2024–2025',
+    'IA generativa e RAG para análise de contratações anteriores e de documentos jurídicos, apoiando a elaboração de editais.'],
+  ['Digital College Brasil', 'Professor de pós-graduação em IA e Dados', '2024–atual',
+    'Formações em Data Analytics e Agentic AI Engineer, com material didático e projetos práticos.'],
 ];
 ---
 <Base>
   <section class="hero">
-    <p class="role">Engenheiro de IA · Cientista de Dados · Estatístico</p>
+    <p class="role">Engenharia de IA · Machine Learning · Ciência de Dados</p>
     <h1>Rafael Aguiar</h1>
     <p class="avail"><span class="dot"></span>Aberto a oportunidades</p>
     <p class="lead">
-      Engenheiro de IA e cientista de dados, com mais de dez anos de atuação em estatística,
-      dados e inteligência artificial nos setores de seguros, varejo, finanças e setor público.
+      Conecto estatística, engenharia de software e inteligência artificial para resolver problemas
+      reais, da compreensão do problema à operação em produção.
     </p>
     <p class="lead">
-      <strong>Ciclo de Vida de Engenharia de IA/ML:</strong> gestão ponta a ponta do ciclo de vida de
-      soluções de Inteligência Artificial e Machine Learning, abrangendo descoberta e definição de
-      problemas, preparação de dados, experimentação, desenvolvimento, avaliação, implantação,
-      monitoramento, governança e melhoria contínua.
+      Mais de dez anos em seguros, varejo, finanças e setor público. Estatístico (UFC), mestre em
+      Ciência da Computação (UFU) e professor de pós-graduação em IA e Dados.
     </p>
     <div class="chips" style="margin-top:1rem">{areas.map((a) => <span class="chip">{a}</span>)}</div>
     <div class="actions">
@@ -49,12 +62,23 @@ const experience = [
   </ul>
   <p class="more"><a href="/projetos">Ver todos os projetos →</a></p>
 
+  <h2>Metodologia</h2>
+  <p class="muted" style="margin-bottom:1.1rem">
+    Gestão ponta a ponta do ciclo de vida de soluções de IA e Machine Learning: da definição do problema à melhoria contínua.
+  </p>
+  <ol class="flow">
+    {lifecycle.map(([t, d], i) => (
+      <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+    ))}
+  </ol>
+  <div class="gov"><b>Governança</b> · gestão, segurança e custo em todas as etapas</div>
+
   <h2>Trajetória</h2>
   <ul class="list">
-    {experience.map(([org, role, when]) => (
+    {experience.map(([org, role, when, what]) => (
       <li class="item">
         <h3>{org}</h3><span class="meta">{when}</span>
-        <p>{role}</p>
+        <p><span class="role-line">{role}</span><br />{what}</p>
       </li>
     ))}
   </ul>
