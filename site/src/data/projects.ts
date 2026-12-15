@@ -16,9 +16,9 @@ export const projects: Project[] = [
     status: 'publicado',
   },
   {
-    name: 'Agente ReAct com RAG',
-    desc: 'Agente de raciocínio autônomo (ReAct) com recuperação de documentos em LlamaIndex.',
-    tags: 'LlamaIndex · RAG · Agentes',
+    name: 'Assistente Virtual da Receita Federal',
+    desc: 'Assistente de RAG que responde dúvidas tributárias (IRPF, IRPJ, contribuições sociais, MEI), com LlamaIndex e Gemini.',
+    tags: 'LlamaIndex · RAG · Gemini',
     href: 'https://github.com/rgaguiar/llamaindex-rag-agentereact',
     status: 'publicado',
   },
