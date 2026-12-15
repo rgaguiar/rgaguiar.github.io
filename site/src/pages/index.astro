@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { projects } from '../data/projects';
+import { publications } from '../data/publications';
 
 const featured = projects.filter((p) => p.status === 'publicado').slice(0, 2);
 
@@ -90,5 +91,17 @@ const experience = [
     <li class="item"><h3>Mestrado em Ciência da Computação</h3><span class="meta">UFU</span><p>Deep learning e visão computacional.</p></li>
     <li class="item"><h3>Especialização em Ciência de Dados</h3><span class="meta">Centro Universitário Farias Brito</span></li>
     <li class="item"><h3>Bacharelado em Estatística</h3><span class="meta">UFC</span></li>
+  </ul>
+
+  <h2>Publicações</h2>
+  <ul class="list">
+    {publications.map((p) => (
+      <li class="item">
+        <h3><a href={p.href}>{p.title}</a></h3>
+        <span class="meta">{p.meta}</span>
+        <p>{p.desc}</p>
+        <span class="tags">{p.tags}</span>
+      </li>
+    ))}
   </ul>
 </Base>

@@ -1,15 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { publications } from '../data/publications';
 
-const publications = [
-  {
-    title: 'Lung Segmentation of Chest X-Rays Using Unet Convolutional Networks',
-    desc: 'Capítulo 2 do livro Computerized Systems for Diagnosis and Treatment of COVID-19. Contribuição na construção do capítulo, que trata da segmentação de pulmões em radiografias de tórax com redes convolucionais U-Net.',
-    tags: 'Visão computacional · U-Net · COVID-19',
-    href: 'https://link.springer.com/chapter/10.1007/978-3-031-30788-1_2',
-    meta: 'Springer · 2023',
-  },
-];
 
 // Para publicar um material, mude o status para 'disponível' e preencha href.
 const topics = [
