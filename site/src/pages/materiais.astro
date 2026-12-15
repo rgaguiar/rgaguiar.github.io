@@ -1,6 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 
+const publications = [
+  {
+    title: 'Lung Segmentation of Chest X-Rays Using Unet Convolutional Networks',
+    desc: 'Capítulo 2 do livro Computerized Systems for Diagnosis and Treatment of COVID-19. Contribuição na construção do capítulo, que trata da segmentação de pulmões em radiografias de tórax com redes convolucionais U-Net.',
+    tags: 'Visão computacional · U-Net · COVID-19',
+    href: 'https://link.springer.com/chapter/10.1007/978-3-031-30788-1_2',
+    meta: 'Springer · 2023',
+  },
+];
+
 // Para publicar um material, mude o status para 'disponível' e preencha href.
 const topics = [
   ['Fundamentos de ML e estatística', 'Regressão, GLM, validação e métricas.'],
@@ -15,6 +25,18 @@ const topics = [
   <p class="lead muted">
     Notas, guias e exemplos práticos de IA, estatística e ciência de dados, vindos das aulas que dou e dos projetos que construo.
   </p>
+
+  <h2>Publicações</h2>
+  <ul class="list">
+    {publications.map((p) => (
+      <li class="item">
+        <h3><a href={p.href}>{p.title}</a></h3>
+        <span class="meta">{p.meta}</span>
+        <p>{p.desc}</p>
+        <span class="tags">{p.tags}</span>
+      </li>
+    ))}
+  </ul>
 
   <h2>Trilhas planejadas</h2>
   <ul class="list">
