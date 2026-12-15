@@ -1,0 +1,29 @@
+---
+const projects = [
+  { name: 'Supermercado-IA', desc: 'Bot de pedidos no Telegram com LLM, catálogo e carrinho.', href: 'https://github.com/rgaguiar/supermercado-ia' },
+];
+---
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Rafael Aguiar — Engenheiro de IA e Cientista de Dados</title>
+    <meta name="description" content="Projetos end-to-end em IA, estatística e ciência de dados: build, avals, deploy, custo e melhoria contínua." />
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
+      h1 { margin-bottom: 0; } .sub { color: #1f4fa3; margin-top: .25rem; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+      a { color: #1f4fa3; }
+    </style>
+  </head>
+  <body>
+    <h1>Rafael Aguiar</h1>
+    <p class="sub">Engenheiro de IA · Cientista de Dados</p>
+    <p>Mais de 10 anos em estatística, dados e IA. Aqui publico projetos de ponta a ponta: do protótipo à produção, com testes, avaliações, custo e melhoria contínua.</p>
+    <p><a href="https://github.com/rgaguiar">GitHub</a> · <a href="https://linkedin.com/in/rgaguiar">LinkedIn</a> · <a href="/cv-rafael-aguiar.pdf">Currículo (PDF)</a></p>
+    <h2>Projetos</h2>
+    {projects.map((p) => (
+      <div class="card"><strong><a href={p.href}>{p.name}</a></strong><p>{p.desc}</p></div>
+    ))}
+  </body>
+</html>
