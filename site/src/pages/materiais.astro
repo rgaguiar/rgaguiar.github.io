@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Para publicar um material, mude o status para 'disponível' e preencha href.
+const topics = [
+  ['Fundamentos de ML e estatística', 'Regressão, GLM, validação e métricas.'],
+  ['LLMs e RAG', 'Embeddings, chunking, recuperação e avaliação.'],
+  ['Agentes de IA', 'Ferramentas, orquestração com LangGraph e guardrails.'],
+  ['Text-to-SQL e BI conversacional', 'Do schema à consulta validada.'],
+  ['MLOps e LLMOps', 'CI/CD, monitoramento, drift e custo.'],
+];
+---
+<Base title="Materiais" description="Materiais de estudo em IA, estatística e ciência de dados.">
+  <h1>Materiais de estudo</h1>
+  <p class="lead muted">
+    Notas, guias e exemplos práticos de IA, estatística e ciência de dados, vindos das aulas que dou e dos projetos que construo.
+  </p>
+
+  <h2>Trilhas planejadas</h2>
+  <ul class="list">
+    {topics.map(([t, d]) => (
+      <li class="item">
+        <h3>{t}<span class="badge">em breve</span></h3>
+        <span class="meta"></span>
+        <p>{d}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Receber novidades</h2>
+  <div class="empty">Os materiais serão publicados aqui conforme ficarem prontos. Acompanhe pelo <a href="https://github.com/rgaguiar">GitHub</a>.</div>
+</Base>

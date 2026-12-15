@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Para adicionar um projeto, inclua um item aqui.
+const projects = [
+  {
+    name: 'Supermercado-IA',
+    desc: 'Bot de pedidos por chat no Telegram, com LLM, catálogo e carrinho.',
+    tags: 'LLM · Agentes · Telegram',
+    href: 'https://github.com/rgaguiar/supermercado-ia',
+    status: 'publicado',
+  },
+  {
+    name: 'Precificação: GLM vs XGBoost',
+    desc: 'Frequência e severidade com Tweedie GLM e XGBoost, explicabilidade com SHAP e API em FastAPI.',
+    tags: 'Estatística · ML · MLOps',
+    status: 'em construção',
+  },
+  {
+    name: 'RAG sobre regulação setorial',
+    desc: 'Perguntas e respostas sobre documentos públicos, com avaliação automática no CI.',
+    tags: 'RAG · Avals · Gradio',
+    status: 'em construção',
+  },
+  {
+    name: 'BI conversacional (Text-to-SQL)',
+    desc: 'Linguagem natural sobre dados abertos, com conjunto de avaliação pergunta → SQL.',
+    tags: 'DuckDB · LangChain · Evals',
+    status: 'em construção',
+  },
+];
+---
+<Base title="Projetos" description="Projetos end-to-end em IA, estatística e ciência de dados.">
+  <h1>Projetos</h1>
+  <p class="lead muted">
+    Cada projeto segue o mesmo ciclo: build, testes, avaliação, deploy, custo e melhoria contínua.
+    Código no GitHub, demos no Hugging Face.
+  </p>
+
+  <ul class="list" style="margin-top:2rem">
+    {projects.map((p) => (
+      <li class="item">
+        <h3>
+          {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+          <span class={`badge ${p.status === 'publicado' ? 'live' : ''}`}>{p.status}</span>
+        </h3>
+        <span class="meta"></span>
+        <p>{p.desc}</p>
+        <span class="tags">{p.tags}</span>
+      </li>
+    ))}
+  </ul>
+</Base>

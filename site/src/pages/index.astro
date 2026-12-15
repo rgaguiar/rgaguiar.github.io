@@ -1,247 +1,62 @@
 ---
-const links = {
-  github: 'https://github.com/rgaguiar',
-  linkedin: 'https://linkedin.com/in/rgaguiar',
-  cv: '/cv-rafael-aguiar.pdf',
-};
+import Base from '../layouts/Base.astro';
 
-const metrics = [
-  { v: '10+', l: 'anos em dados, estatística e IA' },
-  { v: '8% → 15%', l: 'hit ratio de precificação em produção' },
-  { v: '3h → min', l: 'tempo de resposta analítica com Text-to-SQL' },
-  { v: '3 meses → 3 sem.', l: 'construção de editais com IA generativa' },
-];
-
-const pipeline = [
-  ['Build', 'Dados, features e modelo ou agente'],
-  ['Test', 'Testes automatizados e CI'],
-  ['Evals', 'Métricas e avaliação de LLMs'],
-  ['Deploy', 'Container, API e demo pública'],
-  ['Custo & Infra', 'FinOps, limites e IaC'],
-  ['Melhoria contínua', 'Monitoramento, drift e retreino'],
-];
-
-const projects = [
-  {
-    name: 'Supermercado-IA',
-    tag: 'LLM · Agentes · Telegram',
-    desc: 'Bot de pedidos por chat com LLM, catálogo e carrinho.',
-    href: 'https://github.com/rgaguiar/supermercado-ia',
-    status: 'Publicado',
-  },
-  {
-    name: 'Precificação GLM vs XGBoost',
-    tag: 'Estatística · ML · SHAP',
-    desc: 'Frequência e severidade com Tweedie GLM e XGBoost, explicabilidade com SHAP, API FastAPI.',
-    status: 'Em construção',
-  },
-  {
-    name: 'RAG sobre regulação setorial',
-    tag: 'RAG · Avals · Gradio',
-    desc: 'RAG sobre documentos públicos, com comparação de chunking e avaliação automática no CI.',
-    status: 'Em construção',
-  },
-  {
-    name: 'BI conversacional (Text-to-SQL)',
-    tag: 'DuckDB · LangChain · Evals',
-    desc: 'Perguntas em linguagem natural sobre dados abertos, com conjunto de avaliação pergunta → SQL.',
-    status: 'Em construção',
-  },
-];
-
-const skills = [
-  ['IA generativa e agentes', 'LLMs, RAG, multiagentes, Text-to-SQL, embeddings, LangChain, LangGraph, LlamaIndex, ChromaDB, PgVector, Azure OpenAI, Gemini'],
-  ['MLOps e LLMOps', 'FastAPI, CI/CD, Docker, Kubernetes, AWS SageMaker, MLflow, Airflow, Terraform, monitoramento e avaliação'],
-  ['ML e estatística', 'Tweedie GLM, XGBoost, LightGBM, scikit-learn, Statsmodels, SHAP, PyTorch, Keras, séries temporais, visão computacional'],
-  ['Dados e BI', 'Python, SQL, R, Spark, PySpark, DuckDB, Power BI, Tableau'],
+const stack = [
+  ['IA generativa', ['LLMs', 'RAG', 'Agentes', 'Text-to-SQL', 'LangChain', 'LangGraph', 'Embeddings']],
+  ['MLOps', ['FastAPI', 'Docker', 'Kubernetes', 'CI/CD', 'AWS SageMaker', 'MLflow', 'Terraform']],
+  ['ML e estatística', ['XGBoost', 'Tweedie GLM', 'scikit-learn', 'Statsmodels', 'SHAP', 'PyTorch', 'Séries temporais']],
+  ['Dados', ['Python', 'SQL', 'R', 'Spark', 'DuckDB', 'Power BI']],
 ];
 
 const experience = [
-  ['AI Engineer | Cientista de Dados', 'Akad Seguros', '2025–2026', 'Agentes de IA para Pricing, trilha de MLOps/LLMOps em AWS e Kubernetes, modelos Tweedie GLM e XGBoost.'],
-  ['AI Engineer | Cientista de Dados', 'Techne', '2025', 'BI conversacional com Text-to-SQL e RAG de duas camadas sobre DuckDB e Azure OpenAI.'],
-  ['AI Engineer | Cientista de Dados', 'Engesoftware', '2024–2025', 'IA generativa e RAG para análise de contratações e minutas de editais.'],
-  ['Professor de Pós-Graduação em IA e Dados', 'Digital College Brasil', '2024–atual', 'Data Analytics e Agentic AI Engineer, com material didático completo e projetos práticos.'],
+  ['Akad Seguros', 'AI Engineer · Cientista de Dados', '2025–2026'],
+  ['Techne', 'AI Engineer · Cientista de Dados', '2025'],
+  ['Engesoftware', 'AI Engineer · Cientista de Dados', '2024–2025'],
+  ['C&A Brasil', 'Cientista de Dados · Varejo', '2024'],
+  ['Tribanco', 'Cientista de Dados · Customer Intelligence', '2021–2024'],
+  ['Digital College Brasil', 'Professor de pós-graduação em IA e Dados', '2024–atual'],
 ];
 ---
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rafael Aguiar — Engenheiro de IA e Cientista de Dados</title>
-    <meta name="description" content="Engenheiro de IA e cientista de dados. Projetos end-to-end: build, testes, avals, deploy, custo e melhoria contínua." />
-    <meta name="theme-color" content="#0b1220" />
-    <link rel="icon" href="/favicon.svg" />
-  </head>
-  <body>
-    <header class="nav">
-      <a class="brand" href="#top">RA<span>.</span></a>
-      <nav>
-        <a href="#pipeline">Método</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#experiencia">Experiência</a>
-        <a href="#contato">Contato</a>
-      </nav>
-    </header>
+<Base>
+  <section class="hero">
+    <p class="role">Engenharia de IA · Ciência de Dados · Estatística</p>
+    <h1>Do protótipo à produção, com avaliação e custo sob controle.</h1>
+    <p class="lead">
+      Sou Rafael, engenheiro de IA e estatístico, com mais de dez anos em dados. Trabalho com
+      LLMs, RAG e agentes, e com o ciclo completo de MLOps: testes, avals, deploy, monitoramento e melhoria contínua.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="/projetos">Ver projetos</a>
+      <a class="btn" href="/materiais">Materiais de estudo</a>
+      <a class="btn" href="/cv-rafael-aguiar.pdf">Currículo (PDF)</a>
+    </div>
+  </section>
 
-    <main id="top">
-      <section class="hero">
-        <p class="eyebrow">Engenheiro de IA · Cientista de Dados · Estatístico</p>
-        <h1>Rafael Aguiar</h1>
-        <p class="lead">
-          Levo <strong>LLMs, RAG e agentes</strong> do protótipo à produção, com
-          testes, avaliação, monitoramento e controle de custo. Base em estatística
-          e mestrado em Ciência da Computação.
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#projetos">Ver projetos</a>
-          <a class="btn" href={links.cv}>Baixar currículo</a>
-          <a class="btn ghost" href={links.github}>GitHub</a>
-          <a class="btn ghost" href={links.linkedin}>LinkedIn</a>
-        </div>
-        <ul class="metrics">
-          {metrics.map((m) => (<li><b>{m.v}</b><span>{m.l}</span></li>))}
-        </ul>
-      </section>
+  <h2>Atuação</h2>
+  {stack.map(([label, items]) => (
+    <div class="group">
+      <div class="muted">{label}</div>
+      <div class="chips">{items.map((i) => <span class="chip">{i}</span>)}</div>
+    </div>
+  ))}
 
-      <section id="pipeline">
-        <h2>Como eu entrego</h2>
-        <p class="sub">Todo projeto aqui segue o mesmo pipeline, documentado no README e no CI.</p>
-        <ol class="pipe">
-          {pipeline.map(([t, d], i) => (
-            <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
-          ))}
-        </ol>
-      </section>
+  <h2>Experiência</h2>
+  <ul class="list">
+    {experience.map(([org, role, when]) => (
+      <li class="item">
+        <h3>{org}</h3><span class="meta">{when}</span>
+        <p>{role}</p>
+      </li>
+    ))}
+  </ul>
 
-      <section id="projetos">
-        <h2>Projetos</h2>
-        <p class="sub">Código no GitHub, demos no Hugging Face Spaces.</p>
-        <div class="grid">
-          {projects.map((p) => (
-            <article class="card">
-              <div class="row">
-                <span class="tag">{p.tag}</span>
-                <span class={`status ${p.status === 'Publicado' ? 'live' : ''}`}>{p.status}</span>
-              </div>
-              <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
-              <p>{p.desc}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+  <h2>Formação</h2>
+  <ul class="list">
+    <li class="item"><h3>Mestrado em Ciência da Computação</h3><span class="meta">UFU</span><p>Deep learning e visão computacional.</p></li>
+    <li class="item"><h3>Especialização em Ciência de Dados</h3><span class="meta">Farias Brito</span></li>
+    <li class="item"><h3>Bacharelado em Estatística</h3><span class="meta">UFC</span></li>
+  </ul>
 
-      <section id="stack">
-        <h2>Stack</h2>
-        <div class="grid two">
-          {skills.map(([t, d]) => (<article class="card"><h3>{t}</h3><p>{d}</p></article>))}
-        </div>
-      </section>
-
-      <section id="experiencia">
-        <h2>Experiência</h2>
-        <ul class="timeline">
-          {experience.map(([role, org, when, d]) => (
-            <li>
-              <div class="when">{when}</div>
-              <div><h3>{role} <span>· {org}</span></h3><p>{d}</p></div>
-            </li>
-          ))}
-        </ul>
-        <p class="sub">Formação: Mestrado em Ciência da Computação (UFU), Especialização em Ciência de Dados (Farias Brito), Bacharelado em Estatística (UFC). Capítulo de livro na Springer (2023) sobre segmentação de pulmão com U-Net.</p>
-      </section>
-
-      <section id="contato" class="contact">
-        <h2>Vamos conversar</h2>
-        <p class="sub">Aberto a oportunidades e a projetos de dados e IA.</p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:rafaelgomesaguiar@gmail.com">rafaelgomesaguiar@gmail.com</a>
-          <a class="btn" href={links.linkedin}>LinkedIn</a>
-          <a class="btn" href={links.github}>GitHub</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>© {new Date().getFullYear()} Rafael Aguiar · Fortaleza, CE · Feito com Astro, hospedado no GitHub Pages</footer>
-  </body>
-</html>
-
-<style is:global>
-  :root {
-    --bg: #0b1220; --panel: #121a2c; --line: #223049; --text: #e6ecf5;
-    --muted: #93a1b8; --accent: #4ea8ff; --accent2: #22d3c5;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text); line-height: 1.65;
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background-image: radial-gradient(900px 400px at 80% -10%, rgba(78,168,255,.16), transparent),
-                      radial-gradient(700px 360px at -10% 10%, rgba(34,211,197,.10), transparent);
-    background-repeat: no-repeat;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  main, .nav, footer { max-width: 62rem; margin: 0 auto; padding-inline: 1.25rem; }
-  section { padding: 3.5rem 0 1rem; scroll-margin-top: 4rem; }
-  h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1.05; margin: .2rem 0 1rem; letter-spacing: -.03em; }
-  h2 { font-size: 1.6rem; margin: 0 0 .4rem; letter-spacing: -.01em; }
-  h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
-  h3 span { color: var(--muted); font-weight: 400; }
-  p { margin: 0 0 .8rem; }
-  .sub { color: var(--muted); margin-bottom: 1.5rem; }
-
-  .nav { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem;
-    position: sticky; top: 0; backdrop-filter: blur(10px); background: rgba(11,18,32,.7); z-index: 10;
-    border-bottom: 1px solid transparent; max-width: none; padding-inline: max(1.25rem, calc((100% - 62rem) / 2 + 1.25rem)); }
-  .brand { font-weight: 800; font-size: 1.3rem; color: var(--text); letter-spacing: -.02em; }
-  .brand span { color: var(--accent2); }
-  .nav nav { display: flex; gap: 1.25rem; }
-  .nav nav a { color: var(--muted); font-size: .92rem; }
-  .nav nav a:hover { color: var(--text); text-decoration: none; }
-
-  .hero { padding-top: 4.5rem; }
-  .eyebrow { color: var(--accent2); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
-  .lead { font-size: 1.2rem; color: #c3cee0; max-width: 42rem; }
-  .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0; }
-  .btn { padding: .65rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--panel); font-weight: 500; font-size: .95rem; }
-  .btn:hover { border-color: var(--accent); text-decoration: none; }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), #2f7fe0); border-color: transparent; color: #04101f; font-weight: 600; }
-  .btn.ghost { background: transparent; }
-
-  .metrics { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
-  .metrics li { border-left: 2px solid var(--accent2); padding-left: .9rem; }
-  .metrics b { display: block; font-size: 1.5rem; letter-spacing: -.02em; }
-  .metrics span { color: var(--muted); font-size: .88rem; }
-
-  .pipe { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
-  .pipe li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
-  .pipe .n { color: var(--accent2); font-family: ui-monospace, monospace; font-size: .8rem; }
-  .pipe p { color: var(--muted); font-size: .85rem; margin: 0; }
-
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .grid.two { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; transition: border-color .15s, transform .15s; }
-  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .card p { color: var(--muted); font-size: .92rem; margin: 0; }
-  .card h3 a { color: var(--text); }
-  .row { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
-  .tag { font-family: ui-monospace, monospace; font-size: .72rem; color: var(--accent); }
-  .status { font-size: .7rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
-  .status.live { color: var(--accent2); border-color: var(--accent2); }
-
-  .timeline { list-style: none; padding: 0; margin: 0 0 1.5rem; border-left: 1px solid var(--line); }
-  .timeline li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .2rem 0 1.1rem 1rem; position: relative; }
-  .timeline li::before { content: ""; position: absolute; left: -4px; top: .6rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
-  .when { color: var(--muted); font-family: ui-monospace, monospace; font-size: .82rem; padding-top: .15rem; }
-  .timeline p { color: var(--muted); font-size: .92rem; margin: 0; }
-
-  .contact { text-align: center; padding-bottom: 3rem; }
-  .contact .cta { justify-content: center; }
-  footer { color: var(--muted); font-size: .82rem; text-align: center; padding-block: 2rem; border-top: 1px solid var(--line); }
-
-  @media (max-width: 560px) {
-    .nav nav { gap: .8rem; } .nav nav a { font-size: .82rem; }
-    .timeline li { grid-template-columns: 1fr; gap: 0; }
-  }
-</style>
+  <h2>Contato</h2>
+  <p><a href="mailto:rafaelgomesaguiar@gmail.com">rafaelgomesaguiar@gmail.com</a></p>
+</Base>
