@@ -49,6 +49,17 @@ const experience = [
     </div>
   </section>
 
+  <h2>Metodologia</h2>
+  <p class="muted" style="margin-bottom:1.1rem">
+    Gestão ponta a ponta do ciclo de vida de soluções de IA e Machine Learning: da definição do problema à melhoria contínua.
+  </p>
+  <ol class="flow">
+    {lifecycle.map(([t, d], i) => (
+      <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+    ))}
+  </ol>
+  <div class="gov"><b>Governança</b> · gestão, segurança e custo em todas as etapas</div>
+
   <h2>Projetos em destaque</h2>
   <ul class="list">
     {featured.map((p) => (
@@ -61,17 +72,6 @@ const experience = [
     ))}
   </ul>
   <p class="more"><a href="/projetos">Ver todos os projetos →</a></p>
-
-  <h2>Metodologia</h2>
-  <p class="muted" style="margin-bottom:1.1rem">
-    Gestão ponta a ponta do ciclo de vida de soluções de IA e Machine Learning: da definição do problema à melhoria contínua.
-  </p>
-  <ol class="flow">
-    {lifecycle.map(([t, d], i) => (
-      <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
-    ))}
-  </ol>
-  <div class="gov"><b>Governança</b> · gestão, segurança e custo em todas as etapas</div>
 
   <h2>Trajetória</h2>
   <ul class="list">
