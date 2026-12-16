@@ -1,0 +1,42 @@
+---
+import { etapas, type EtapaSlug } from '../data/etapas';
+interface Props { counts: Record<EtapaSlug, number>; total: number }
+const { counts, total } = Astro.props;
+---
+<div class="filter" data-stage-filter role="group" aria-label="Filtrar por etapa do ciclo de vida">
+  <span class="filter-label">Etapa</span>
+  <button type="button" data-etapa="" aria-pressed="true">Todas <i>{total}</i></button>
+  {etapas.map((e, i) => (
+    <button type="button" data-etapa={e.slug} aria-pressed="false" disabled={counts[e.slug] === 0}>
+      <b>{String(i + 1).padStart(2, '0')}</b> {e.nome} <i>{counts[e.slug]}</i>
+    </button>
+  ))}
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-stage-filter]');
+  if (bar) {
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
+    const items = [...document.querySelectorAll<HTMLElement>('[data-etapas]')];
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-filter-section]')];
+    const valid = new Set(buttons.filter((b) => !b.disabled).map((b) => b.dataset.etapa || ''));
+
+    const apply = (slug: string, push = true) => {
+      if (!valid.has(slug)) slug = '';
+      items.forEach((el) => { el.hidden = !!slug && !(el.dataset.etapas || '').split(' ').includes(slug); });
+      sections.forEach((s) => { s.hidden = !s.querySelector('[data-etapas]:not([hidden])'); });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.etapa || '') === slug)));
+      if (push) {
+        const u = new URL(location.href);
+        slug ? u.searchParams.set('etapa', slug) : u.searchParams.delete('etapa');
+        history.replaceState(null, '', u);
+      }
+    };
+
+    bar.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (b && !b.disabled) apply(b.dataset.etapa || '');
+    });
+    apply(new URLSearchParams(location.search).get('etapa') || '', false);
+  }
+</script>

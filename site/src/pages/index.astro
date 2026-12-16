@@ -2,21 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
+import { etapas } from '../data/etapas';
 
 const featured = projects.filter((p) => p.status === 'publicado').slice(0, 2);
 
 const areas = ['AI Engineering', 'Machine Learning', 'IA generativa', 'MLOps / LLMOps', 'Estatística'];
 
-const lifecycle = [
-  ['Descoberta', 'Problema e requisitos'],
-  ['Dados', 'Preparação e qualidade'],
-  ['Experimentação', 'Modelos e hipóteses'],
-  ['Desenvolvimento', 'Código, APIs e agentes'],
-  ['Avaliação', 'Testes e métricas'],
-  ['Implantação', 'Integração e produção'],
-  ['Monitoramento', 'Observabilidade'],
-  ['Melhoria contínua', 'Evolução da solução'],
-];
 
 ---
 <Base>
@@ -45,8 +36,8 @@ const lifecycle = [
     Gestão ponta a ponta do ciclo de vida de soluções de IA e Machine Learning: da definição do problema à melhoria contínua.
   </p>
   <ol class="flow">
-    {lifecycle.map(([t, d], i) => (
-      <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+    {etapas.map((e, i) => (
+      <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{e.nome}</h3><p>{e.desc}</p></li>
     ))}
   </ol>
   <div class="gov"><b>Governança</b> · gestão, segurança e custo em todas as etapas</div>

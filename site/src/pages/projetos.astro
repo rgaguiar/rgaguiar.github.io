@@ -1,27 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
+import StageChips from '../components/StageChips.astro';
+import StageFilter from '../components/StageFilter.astro';
 import { projects } from '../data/projects';
+import { contarPorEtapa } from '../data/etapas';
 
 // Para adicionar um projeto, edite src/data/projects.ts.
+const counts = contarPorEtapa(projects);
 ---
-<Base title="Projetos" description="Projetos end-to-end em IA, estatística e ciência de dados.">
+<Base title="Projetos" description="Projetos end-to-end em IA, estatística e ciência de dados, organizados pelas etapas do ciclo de vida.">
   <h1>Projetos</h1>
   <p class="lead muted">
-    Cada projeto segue o mesmo ciclo: build, testes, avaliação, deploy, custo e melhoria contínua.
-    Código no GitHub, demos no Hugging Face.
+    Cada projeto aponta as etapas do ciclo de vida de IA e ML em que atuei. Use o filtro para ver
+    o que há em cada etapa. Código no GitHub, demos no Hugging Face.
   </p>
 
-  <ul class="list" style="margin-top:2rem">
-    {projects.map((p) => (
-      <li class="item">
-        <h3>
-          {p.href ? <a href={p.href}>{p.name}</a> : p.name}
-          <span class={`badge ${p.status === 'publicado' ? 'live' : ''}`}>{p.status}</span>
-        </h3>
-        <span class="meta"></span>
-        <p>{p.desc}</p>
-        <span class="tags">{p.tags}</span>
-      </li>
-    ))}
-  </ul>
+  <StageFilter counts={counts} total={projects.length} />
+
+  <section data-filter-section>
+    <ul class="list">
+      {projects.map((p) => (
+        <li class="item" data-etapas={p.etapas.join(' ')}>
+          <h3>
+            {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+            <span class={`badge ${p.status === 'publicado' ? 'live' : ''}`}>{p.status}</span>
+          </h3>
+          <span class="meta"></span>
+          <p>{p.desc}</p>
+          <span class="tags">{p.tags}</span>
+          <StageChips etapas={p.etapas} />
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>

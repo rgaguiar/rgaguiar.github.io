@@ -1,0 +1,8 @@
+---
+import { etapaPorSlug, type EtapaSlug } from '../data/etapas';
+interface Props { etapas: EtapaSlug[] }
+const { etapas } = Astro.props;
+---
+<div class="stages" aria-label="Etapas do ciclo de vida">
+  {etapas.map((s) => <span class="stage"><b>{etapaPorSlug[s].n}</b> {etapaPorSlug[s].nome}</span>)}
+</div>

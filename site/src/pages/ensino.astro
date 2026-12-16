@@ -1,29 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import StageChips from '../components/StageChips.astro';
+import StageFilter from '../components/StageFilter.astro';
 import { publications } from '../data/publications';
+import { materiais } from '../data/materiais';
+import { contarPorEtapa } from '../data/etapas';
 
-const open = [
-  {
-    title: 'Ciência de Dados e Machine Learning para Seguros',
-    desc: 'Curso em construção, da estatística ao MLOps, com exemplos de precificação, risco e sinistros e dados sintéticos. Fase 1 em andamento: 3 de 19 módulos publicados.',
-    tags: 'Estatística · Machine Learning · Seguros',
-    href: 'https://github.com/rgaguiar/Ciencia-de-Dados-para-Seguros',
-    meta: 'GitHub',
-    badge: 'em construção',
-  },
-  ...publications.map((p) => ({ ...p })),
+const gratuitos = [
+  ...materiais.filter((m) => m.status !== 'em breve'),
+  ...publications.map((p) => ({ title: p.title, desc: p.desc, tags: p.tags, etapas: p.etapas, href: p.href, meta: p.meta, status: 'publicado' as const })),
 ];
-
-// Para publicar uma trilha, mova-a para "open" com o href.
-const topics = [
-  ['Fundamentos de ML e estatística', 'Regressão, GLM, validação e métricas.'],
-  ['LLMs e RAG', 'Embeddings, chunking, recuperação e avaliação.'],
-  ['Agentes de IA', 'Ferramentas, orquestração com LangGraph e guardrails.'],
-  ['Text-to-SQL e BI conversacional', 'Do schema à consulta validada.'],
-  ['MLOps e LLMOps', 'CI/CD, monitoramento, drift e custo.'],
-];
+const trilhas = materiais.filter((m) => m.status === 'em breve');
+const counts = contarPorEtapa([...gratuitos, ...trilhas]);
 ---
-<Base title="Ensino" description="Material gratuito e mentoria em IA, Machine Learning e ciência de dados.">
+<Base title="Ensino" description="Material gratuito e mentoria em IA, Machine Learning e ciência de dados, organizados pelas etapas do ciclo de vida.">
   <h1>Ensino</h1>
   <p class="lead muted">
     Quem já percorreu o caminho pode encurtá-lo para quem está começando. Disponibilizo bastante
@@ -31,28 +21,39 @@ const topics = [
     dados e IA, e ofereço mentoria individual para quem quer acompanhamento mais próximo.
   </p>
 
-  <h2>Material gratuito</h2>
-  <ul class="list">
-    {open.map((p) => (
-      <li class="item">
-        <h3><a href={p.href}>{p.title}</a>{p.badge && <span class="badge">{p.badge}</span>}</h3>
-        <span class="meta">{p.meta}</span>
-        <p>{p.desc}</p>
-        <span class="tags">{p.tags}</span>
-      </li>
-    ))}
-  </ul>
+  <StageFilter counts={counts} total={gratuitos.length + trilhas.length} />
 
-  <h2>Trilhas gratuitas em preparação</h2>
-  <ul class="list">
-    {topics.map(([t, d]) => (
-      <li class="item">
-        <h3>{t}<span class="badge">em breve</span></h3>
-        <span class="meta"></span>
-        <p>{d}</p>
-      </li>
-    ))}
-  </ul>
+  <section data-filter-section>
+    <h2>Material gratuito</h2>
+    <ul class="list">
+      {gratuitos.map((m) => (
+        <li class="item" data-etapas={m.etapas.join(' ')}>
+          <h3>
+            {m.href ? <a href={m.href}>{m.title}</a> : m.title}
+            {m.status === 'em construção' && <span class="badge">em construção</span>}
+          </h3>
+          <span class="meta">{m.meta}</span>
+          <p>{m.desc}</p>
+          {m.tags && <span class="tags">{m.tags}</span>}
+          <StageChips etapas={m.etapas} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section data-filter-section>
+    <h2>Trilhas gratuitas em preparação</h2>
+    <ul class="list">
+      {trilhas.map((m) => (
+        <li class="item" data-etapas={m.etapas.join(' ')}>
+          <h3>{m.title}<span class="badge">em breve</span></h3>
+          <span class="meta"></span>
+          <p>{m.desc}</p>
+          <StageChips etapas={m.etapas} />
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <h2>Mentoria individual</h2>
   <ul class="list">
