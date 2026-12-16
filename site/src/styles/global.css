@@ -92,14 +92,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .avail { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); margin: 0 0 1.1rem; }
 .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-ring); }
 .more { margin-top: .9rem; font-size: .9rem; }
-@media (max-width: 520px) {
-  .brand .full { display: none; }
-  .brand .short { display: inline; }
-  .top .wrap { gap: .75rem; }
-  .brand { white-space: nowrap; font-size: .95rem; }
-  .top nav { gap: .8rem; } .top nav a { font-size: .85rem; }
-}
-
 
 /* metodologia */
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(4, 1fr); counter-reset: step; }
@@ -110,7 +102,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .gov { margin-top: .6rem; padding: .6rem .9rem; border: 1px dashed var(--line); border-radius: 8px; font-size: .85rem; color: var(--muted); text-align: center; }
 .gov b { color: var(--text); font-weight: 600; }
 .role-line { color: var(--soft); }
-@media (max-width: 600px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow h3 { overflow-wrap: anywhere; } }
+@media (max-width: 360px) { .flow li { padding: .7rem .65rem; } .flow h3 { font-size: .84rem; } }
 
 /* foto */
 .hero-head { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 1.2rem; }
@@ -135,3 +128,20 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 @media (max-width: 520px) { .right { gap: .6rem; } .theme-toggle { width: 1.8rem; height: 1.8rem; } }
+
+/* home: como posso ajudar */
+.help { display: grid; gap: .8rem; grid-template-columns: 1fr 1fr; }
+.card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; color: var(--text); }
+.card:hover { border-color: var(--accent); text-decoration: none; }
+.card p { margin: .3rem 0 0; font-size: .88rem; color: var(--muted); }
+@media (max-width: 520px) { .help { grid-template-columns: 1fr; } }
+
+/* cabeçalho no celular: marca e botão na 1ª linha, menu na 2ª (cabe os 5 itens) */
+@media (max-width: 520px) {
+  .top .wrap { height: auto; flex-wrap: wrap; align-items: center; padding-block: .6rem .5rem; row-gap: .35rem; }
+  .right { display: contents; }
+  .brand { order: 1; margin-right: auto; font-size: 1rem; }
+  .theme-toggle { order: 2; }
+  .top nav { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 0; }
+  .top nav a { font-size: .88rem; }
+}

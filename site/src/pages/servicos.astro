@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Escopo ainda em definição: ajuste aqui quando decidir as frentes.
+const services = [
+  {
+    title: 'Análise de dados públicos e eleitorais',
+    desc: 'Estudos a partir de dados abertos para apoiar decisões estratégicas: mapas de votação, comparativos, indicadores e recomendações práticas.',
+    tags: 'Estatística · Dados abertos · Visualização',
+  },
+  {
+    title: 'Projetos de IA aplicada',
+    desc: 'Assistentes com LLMs, RAG e agentes, e modelos de Machine Learning, conduzidos do problema à operação em produção, com avaliação e controle de custo.',
+    tags: 'LLMs · RAG · Agentes · MLOps',
+  },
+  {
+    title: 'Modelagem estatística e ML',
+    desc: 'Modelos preditivos explicáveis para negócio, como precificação, risco, segmentação e previsão, com validação e documentação.',
+    tags: 'GLM · XGBoost · SHAP · Séries temporais',
+  },
+];
+---
+<Base title="Serviços" description="Consultoria e projetos em IA, estatística e ciência de dados.">
+  <h1>Serviços</h1>
+  <p class="lead muted">
+    Consultoria e desenvolvimento de projetos em dados e inteligência artificial, com o mesmo
+    ciclo que uso nos meus projetos: da definição do problema à melhoria contínua.
+  </p>
+
+  <h2>Frentes de atuação</h2>
+  <ul class="list">
+    {services.map((s) => (
+      <li class="item">
+        <h3>{s.title}<span class="badge">em definição</span></h3>
+        <span class="meta"></span>
+        <p>{s.desc}</p>
+        <span class="tags">{s.tags}</span>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Como funciona</h2>
+  <p class="muted">
+    O escopo de cada trabalho é combinado caso a caso. Conte o contexto e o que você precisa
+    resolver, e respondo com uma proposta de próximos passos.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="/contato?assunto=consultoria">Falar sobre um projeto</a>
+  </div>
+</Base>

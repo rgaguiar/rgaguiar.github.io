@@ -1,4 +1,4 @@
-// Fonte única das publicações: usada na home e em /materiais.
+// Fonte única das publicações: usada na home e em /ensino.
 export interface Publication {
   title: string;
   desc: string;

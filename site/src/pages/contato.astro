@@ -48,6 +48,9 @@ const reasons = [
   const form = document.getElementById('contact') as HTMLFormElement;
   const status = document.getElementById('status')!;
   const key = form.dataset.key || '';
+  const wanted = new URLSearchParams(location.search).get('assunto');
+  const sel = form.elements.namedItem('reason') as HTMLSelectElement;
+  if (wanted && [...sel.options].some((o) => o.value === wanted)) sel.value = wanted;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
