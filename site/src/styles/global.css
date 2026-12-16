@@ -13,10 +13,7 @@
   --ok-ring: rgba(31, 122, 92, .18);
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 }
-/* Sem preferência salva, segue o sistema (também funciona sem JavaScript). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { color-scheme: dark; --bg: #0f1419; --surface: #151b23; --line: #242d38; --text: #e4e8ee; --muted: #8b97a8; --accent: #6aa9e9; --ok: #5fb99a; --lead: #bcc5d2; --soft: #b4bfce; --ok-line: #2c5a4b; --ok-ring: rgba(95, 185, 154, .18); }
-}
+/* Padrão: claro. O escuro só entra se o visitante escolher no botão. */
 :root[data-theme="dark"] { color-scheme: dark; --bg: #0f1419; --surface: #151b23; --line: #242d38; --text: #e4e8ee; --muted: #8b97a8; --accent: #6aa9e9; --ok: #5fb99a; --lead: #bcc5d2; --soft: #b4bfce; --ok-line: #2c5a4b; --ok-ring: rgba(95, 185, 154, .18); }
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }

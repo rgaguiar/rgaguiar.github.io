@@ -20,18 +20,15 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f7" />
     <script is:inline>
-      // Define o tema antes da primeira pintura, evitando "piscar".
+      // Padrão sempre claro; só usa o escuro se o visitante tiver escolhido no botão.
       (function () {
-        var r = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
         var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-        r.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (mq.matches ? 'dark' : 'light');
-        mq.addEventListener && mq.addEventListener('change', function (e) {
-          var s = null; try { s = localStorage.getItem('theme'); } catch (_) {}
-          if (!s) r.dataset.theme = e.matches ? 'dark' : 'light';
-        });
+        var t = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = t === 'dark' ? '#0f1419' : '#faf9f7';
       })();
     </script>
     <link rel="icon" href="/favicon.svg" />
@@ -77,6 +74,7 @@ const nav = [
         const r = document.documentElement;
         const next = r.dataset.theme === 'dark' ? 'light' : 'dark';
         r.dataset.theme = next;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0f1419' : '#faf9f7');
         try { localStorage.setItem('theme', next); } catch {}
       });
     </script>
