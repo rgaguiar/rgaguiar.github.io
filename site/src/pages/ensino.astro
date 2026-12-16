@@ -4,6 +4,14 @@ import { publications } from '../data/publications';
 
 const open = [
   {
+    title: 'Ciência de Dados e Machine Learning para Seguros',
+    desc: 'Curso em construção, da estatística ao MLOps, com exemplos de precificação, risco e sinistros e dados sintéticos. Fase 1 em andamento: 3 de 19 módulos publicados.',
+    tags: 'Estatística · Machine Learning · Seguros',
+    href: 'https://github.com/rgaguiar/Ciencia-de-Dados-para-Seguros',
+    meta: 'GitHub',
+    badge: 'em construção',
+  },
+  {
     title: 'Notebooks de estudo',
     desc: 'Análise textual do relatório da CPI da COVID e deep learning aplicado a RH, abertos no Colab.',
     tags: 'NLP · Redes neurais · Python',
@@ -34,7 +42,7 @@ const topics = [
   <ul class="list">
     {open.map((p) => (
       <li class="item">
-        <h3><a href={p.href}>{p.title}</a></h3>
+        <h3><a href={p.href}>{p.title}</a>{p.badge && <span class="badge">{p.badge}</span>}</h3>
         <span class="meta">{p.meta}</span>
         <p>{p.desc}</p>
         <span class="tags">{p.tags}</span>
